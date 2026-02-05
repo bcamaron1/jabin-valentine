@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jabin, Will you be my Valentine?</title>
+
+  <style>
+    :root{
+      --bg1:#0b0b10;
+      --bg2:#130a16;
+      --card: rgba(255,255,255,.08);
+      --cardBorder: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --pink:#ff4d8d;
+      --pink2:#ff2d55;
+      --shadow: 0 30px 80px rgba(0,0,0,.55);
+      --radius: 26px;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--text);
+      overflow: hidden;
+      background:
+        radial-gradient(1200px 900px at 20% 10%, rgba(255,77,141,.25), transparent 55%),
+        radial-gradient(900px 700px at 80% 30%, rgba(255,45,85,.18), transparent 60%),
+        linear-gradient(140deg, var(--bg1), var(--bg2));
+    }
+
+    /* Emoji wallpaper */
+    .emoji-wall{
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .22;
+      filter: blur(.2px);
+    }
+    .emoji-wall::before{
+      content: "💘 💝 💖 💗 💓 💞 💕 ❤️‍🔥 🌹 🍫 💌 💘 💝 💖 💗 💓 💞 💕 🌹 🍫 💌 ";
+      position: absolute;
+      inset: -40%;
+      font-size: 34px;
+      line-height: 1.9;
+      letter-spacing: 14px;
+      word-spacing: 18px;
+      transform: rotate(-12deg);
+      white-space: normal;
+      display: block;
+      /* create a dense pattern by repeating the same line many times */
+      text-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .emoji-wall::after{
+      content: "💘 💝 💖 💗 💓 💞 💕 ❤️‍🔥 🌹 🍫 💌 💘 💝 💖 💗 💓 💞 💕 🌹 🍫 💌 ";
+      position: absolute;
+      inset: -40%;
+      font-size: 30px;
+      line-height: 2.1;
+      letter-spacing: 16px;
+      word-spacing: 20px;
+      transform: rotate(9deg);
+      opacity: .75;
+      text-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    /* Center stage */
+    .wrap{
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+    }
+
+    .card{
+      width: min(920px, 94vw);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border: 1px solid var(--cardBorder);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .topbar{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+      letter-spacing: .2px;
+    }
+    .dot{
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--pink));
+      box-shadow: 0 0 18px rgba(255,77,141,.6);
+    }
+    .pill{
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+    }
+
+    .content{
+      padding: 34px 28px 28px;
+      display: grid;
+      gap: 20px;
+      text-align: center;
+    }
+
+    h1{
+      margin: 0;
+      font-size: clamp(28px, 4vw, 54px);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .name{
+      background: linear-gradient(90deg, #fff, rgba(255,255,255,.65));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .glow{
+      background: linear-gradient(90deg, var(--pink), #ffd1e1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(255,45,85,.22);
+    }
+
+    p{
+      margin: 0 auto;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .stage{
+      position: relative;
+      height: 150px;
+      margin-top: 8px;
+      display: grid;
+      place-items: center;
+    }
+
+    .buttons{
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button{
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 650;
+      letter-spacing: .2px;
+      font-size: 16px;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #yesBtn{
+      background: linear-gradient(180deg, #ff5a93, #ff2d55);
+      color: white;
+      box-shadow: 0 18px 40px rgba(255,45,85,.35);
+      min-width: 140px;
+    }
+    #yesBtn:hover{ transform: translateY(-1px); box-shadow: 0 22px 55px rgba(255,45,85,.42); }
+    #yesBtn:active{ transform: translateY(1px) scale(.99); }
+
+    /* NO button is positioned absolutely inside .stage so it can dodge */
+    #noBtn{
+      position: absolute;
+      left: 56%;
+      top: 58%;
+      transform: translate(-50%, -50%);
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.88);
+      box-shadow: 0 12px 30px rgba(0,0,0,.32);
+      min-width: 110px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    #noBtn:hover{ transform: translate(-50%, -50%) translateY(-1px); }
+    #noBtn:active{ transform: translate(-50%, -50%) translateY(1px); }
+
+    .result{
+      margin-top: 10px;
+      min-height: 34px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+
+    .footer{
+      padding: 18px 22px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+    }
+
+    /* Small screens */
+    @media (max-width: 520px){
+      .stage{ height: 170px; }
+      #noBtn{ min-width: 120px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="emoji-wall" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card" id="card">
+      <div class="topbar">
+        <div class="brand">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Valentine</span>
+        </div>
+        <div class="pill">💌 February Special</div>
+      </div>
+
+      <div class="content">
+        <h1>
+          <span class="name">Jabin</span>,<br />
+          <span class="glow">Will you be my Valentine?</span>
+        </h1>
+
+        <p>
+          I was going to write something long… but I’ll keep it simple:
+          you’re my favorite person to spend time with. ❤️
+        </p>
+
+        <div class="stage" id="stage">
+          <div class="buttons">
+            <button id="yesBtn" type="button">Yes 💖</button>
+          </div>
+
+          <button id="noBtn" type="button" aria-label="No">No 🙈</button>
+        </div>
+
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+
+      <div class="footer">
+        <span>Made with 💘 (and a tiny bit of mischief)</span>
+        <span>Tip: try clicking “No” 😉</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const stage = document.getElementById("stage");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const result = document.getElementById("result");
+
+    // Place NO button safely within the stage bounds
+    function moveNoButtonRandomly() {
+      const stageRect = stage.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      // Keep inside stage with some padding
+      const pad = 10;
+      const maxX = stageRect.width - btnRect.width - pad;
+      const maxY = stageRect.height - btnRect.height - pad;
+
+      const x = pad + Math.random() * Math.max(0, maxX);
+      const y = pad + Math.random() * Math.max(0, maxY);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.transform = "translate(0, 0)";
+    }
+
+    // Dodge when mouse gets near
+    stage.addEventListener("mousemove", (e) => {
+      const stageRect = stage.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const mouseX = e.clientX;
+      const mouseY = e.clientY;
+
+      const btnCenterX = btnRect.left + btnRect.width / 2;
+      const btnCenterY = btnRect.top + btnRect.height / 2;
+
+      const dx = mouseX - btnCenterX;
+      const dy = mouseY - btnCenterY;
+      const dist = Math.hypot(dx, dy);
+
+      // If the cursor is within this radius, move it
+      const dangerRadius = 120;
+
+      if (dist < dangerRadius) {
+        moveNoButtonRandomly();
+      }
+    });
+
+    // Also dodge on attempted hover / focus (for keyboard/touch)
+    noBtn.addEventListener("mouseenter", moveNoButtonRandomly);
+    noBtn.addEventListener("focus", moveNoButtonRandomly);
+    noBtn.addEventListener("click", moveNoButtonRandomly);
+
+    yesBtn.addEventListener("click", () => {
+      result.textContent = "YAY!!! 💖💖💖 See you on Valentine’s! 🌹";
+      // Optional: gently disable the NO button after yes
+      noBtn.style.opacity = 0.35;
+      noBtn.style.pointerEvents = "none";
+    });
+
+    // Initial positioning after layout
+    window.addEventListener("load", () => {
+      // Start it somewhere playful but inside bounds
+      moveNoButtonRandomly();
+    });
+
+    window.addEventListener("resize", () => {
+      // Reposition to avoid going out of bounds after resize
+      moveNoButtonRandomly();
+    });
+  </script>
+</body>
+</html>
